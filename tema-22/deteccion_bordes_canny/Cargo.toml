@@ -1,0 +1,8 @@
+[package]
+name = "deteccion_bordes_canny"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+# Activamos la versión moderna compatible con OpenCV 4.x
+opencv = "0.93"

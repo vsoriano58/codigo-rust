@@ -1,0 +1,5 @@
+[env]
+# Evita que Qt intente leer esquemas obsoletos de xsettings en GNOME/Ubuntu 26.04
+QT_QPA_PLATFORMTHEME = ""
+# Fuerza a Qt a usar XWayland si Wayland nativo da problemas con highgui::imshow
+QT_QPA_PLATFORM = "xcb"

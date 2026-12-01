@@ -1,0 +1,47 @@
+import { VerticalBox, HorizontalBox } from "std-widgets.slint";
+
+export component VentanaDetector inherits Window {
+    title: "OpenCV + Slint: Detección Facial en Vivo";
+    width: 680px;
+    height: 560px;
+    background: #12161b;
+
+    in property <image> fotograma;
+    in property <int> rostros-detectados: 0;
+    callback salir();
+
+    init => {
+        foco.focus();
+    }
+
+    foco := FocusScope {
+        key-pressed(event) => {
+            if (event.text == Key.Escape) {
+                root.salir();
+                return accept;
+            }
+            return reject;
+        }
+
+        VerticalBox {
+            padding: 12px;
+            spacing: 10px;
+
+            HorizontalBox {
+                Text {
+                    text: root.rostros-detectados == 0
+                        ? "🔍 Buscando rostros..."
+                        : "✅ Rostros detectados: " + root.rostros-detectados;
+                    color: root.rostros-detectados > 0 ? #00e676 : #90a4ae;
+                    font-size: 16px;
+                    font-weight: 700;
+                }
+            }
+
+            Image {
+                source: root.fotograma;
+                image-fit: contain;
+            }
+        }
+    }
+}

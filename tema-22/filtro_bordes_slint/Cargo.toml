@@ -1,0 +1,11 @@
+[package]
+name = "filtro_bordes_slint"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+slint = "1.9" # (o la versión que estés usando)
+opencv = "0.93"
+
+[build-dependencies]
+slint-build = "1.9" # ⚠️ Debe coincidir con la misma versión exacta que `slint`

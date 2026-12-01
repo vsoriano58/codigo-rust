@@ -1,0 +1,34 @@
+import { VerticalBox } from "std-widgets.slint";
+
+export component VentanaCamara inherits Window {
+    title: "Captura Rust + OpenCV (Nativo Wayland)";
+    width: 660px;
+    height: 520px;
+    background: #12161b;
+
+    in property <image> fotograma;
+    callback salir();
+
+    // Damos foco automático al teclado al abrir la ventana
+    init => {
+        foco-teclado.focus();
+    }
+
+    foco-teclado := FocusScope {
+        key-pressed(event) => {
+            if (event.text == Key.Escape) {
+                root.salir();
+                return accept;
+            }
+            return reject;
+        }
+
+        VerticalBox {
+            padding: 10px;
+            Image {
+                source: root.fotograma;
+                image-fit: contain;
+            }
+        }
+    }
+}

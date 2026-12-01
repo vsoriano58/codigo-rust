@@ -1,0 +1,8 @@
+[package]
+name = "streaming_video"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+eframe = "0.31"
+opencv = { version = "0.93", default-features = false, features = ["imgproc", "videoio"] }

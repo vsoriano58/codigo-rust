@@ -1,0 +1,47 @@
+import { VerticalBox, HorizontalBox, Switch } from "std-widgets.slint";
+
+export component VentanaBordes inherits Window {
+    title: "OpenCV + Slint: Detector de Bordes Canny";
+    width: 680px;
+    height: 560px;
+    background: #12161b;
+
+    in property <image> fotograma;
+    in-out property <bool> activar-canny: true;
+    callback alternar-filtro(bool);
+    callback salir();
+
+    init => {
+        foco.focus();
+    }
+
+    foco := FocusScope {
+        key-pressed(event) => {
+            if (event.text == Key.Escape) {
+                root.salir();
+                return accept;
+            }
+            return reject;
+        }
+
+        VerticalBox {
+            padding: 12px;
+            spacing: 10px;
+
+            HorizontalBox {
+                Switch {
+                    text: root.activar-canny ? "🔍 Filtro activo: Bordes Canny" : "📷 Vista: Cámara Original (RGB)";
+                    checked <=> root.activar-canny;
+                    toggled => {
+                        root.alternar-filtro(self.checked);
+                    }
+                }
+            }
+
+            Image {
+                source: root.fotograma;
+                image-fit: contain;
+            }
+        }
+    }
+}
