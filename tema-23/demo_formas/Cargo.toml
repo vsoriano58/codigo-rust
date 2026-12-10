@@ -1,0 +1,14 @@
+[package]
+name = "demo_formas"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+eframe = { version = "0.31", features = [
+    "default_fonts", # <-- IMPRESCINDIBLE para ver textos y emojis básicos
+    "glow",          # Renderizador WebGL estándar
+] }
+wasm-bindgen = "0.2"
+wasm-bindgen-futures = "0.4"
+web-sys = { version = "0.3", features = ["Window", "Document", "HtmlCanvasElement"] }
+log = "0.4"

@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Demo Curvas eframe</title>
+    <style>
+        html, body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background-color: #1e1e1e;
+        }
+        canvas {
+            width: 100%;
+            height: 100%;
+            display: block;
+        }
+    </style>
+<link rel="modulepreload" href="./demo_formas-4be25ef18ea6ce4.js" crossorigin="anonymous" integrity="sha384-YvdH1kaqxw3JTrWniaJ2NC57LCgtd24rahzDA6ldBnYbscuw5oArvXOZem7RuuA2"><link rel="preload" href="./demo_formas-16a64ea29cb925ad_bg.wasm" crossorigin="anonymous" integrity="sha384-09iJtJrHnkA8qbQD/zLaM14UUHlXdNJtgI3zaUnHY8B+Ewv7KircUffUlQ8zGOZz" as="fetch" type="application/wasm"></head>
+<body>
+    <canvas id="canvas_egui"></canvas>
+
+<script type="module">
+import init, * as bindings from './demo_formas-4be25ef18ea6ce4.js';
+const wasm = await init({ module_or_path: './demo_formas-16a64ea29cb925ad_bg.wasm' });
+
+
+window.wasmBindings = bindings;
+
+
+dispatchEvent(new CustomEvent("TrunkApplicationStarted", {detail: {wasm}}));
+
+</script></body>
+</html>
