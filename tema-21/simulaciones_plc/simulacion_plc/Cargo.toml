@@ -1,0 +1,15 @@
+[package]
+name = "simulacion_plc_01"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+crossterm = "0.29.0"
+
+[[bin]]
+name = "main1"
+path = "src/bin/main1.rs"
+
+[[bin]]
+name = "main2"
+path = "src/bin/main2.rs"

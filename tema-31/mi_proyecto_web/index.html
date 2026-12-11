@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Rust + HTML - Halcón68</title>
+</head>
+<body>
+    <h1>Experimento WebAssembly</h1>
+    <button id="mi_boton">Llamar a Rust</button>
+    <p id="resultado" style="font-weight: bold; color: green;"></p>
+
+     <script type="module">
+        // IMPORTANTE: Cambiado al nombre exacto de tu fichero generado
+        import init, { saludar_desde_rust } from './pkg/mi_proyecto_web.js';
+
+        // CORRECCIÓN: Usamos 'function' en lugar de 'fn' porque esto es JavaScript
+        async function arrancar() {
+            // 1. Cargamos el archivo .wasm en el navegador
+            await init();
+
+            // 2. Configuramos el botón del HTML
+            document.getElementById("mi_boton").onclick = () => {
+                // 3. ¡Ejecutamos el código Rust directamente en el navegador!
+                let mensaje = saludar_desde_rust("Halcón68");
+                document.getElementById("resultado").innerText = mensaje;
+            };
+        }
+
+        arrancar();
+    </script>
+</body>
+</html>

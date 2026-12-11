@@ -1,0 +1,10 @@
+[package]
+name = "mi_proyecto_web"
+version = "0.1.0"
+edition = "2024"
+
+[lib]
+crate-type = ["cdylib"] # Obligatorio para compilar a WebAssembly
+
+[dependencies]
+wasm-bindgen = "0.2" # La crate que hace la magia de conectar Rust con JS
