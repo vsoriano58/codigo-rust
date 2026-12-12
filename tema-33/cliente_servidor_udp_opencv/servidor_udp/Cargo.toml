@@ -1,0 +1,11 @@
+[package]
+name = "servidor_udp"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+# Tokio para la concurrencia asíncrona en red y temporizadores
+tokio = { version = "1.0", features = ["full"] }
+
+# OpenCV con los módulos de sistema necesarios para la webcam y compresión JPEG
+opencv = { version = "0.101", features = ["videoio", "imgcodecs"] }
